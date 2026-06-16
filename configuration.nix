@@ -61,7 +61,7 @@
   # --- 5. USER ACCOUNT & PERMISSIONS ---
   users.users.abyss = {
     isNormalUser = true;
-    description = "nate";
+    description = "abyss";
     extraGroups = [ "networkmanager" "wheel" "video" ];
     packages = with pkgs; [
       kdePackages.kate
@@ -78,6 +78,18 @@
   # Flatpak (for Zen browser and others)
   services.flatpak.enable = true;
   services.printing.enable = true;
+
+  # This tells the system to look for desktop files and icons in Flatpak folders
+  environment.extraOutputsToInstall = [ "icons" ];
+
+  # Fix for Flatpak icons and desktop entries
+  environment.sessionVariables = {
+    XDG_DATA_DIRS = [
+      "/var/lib/flatpak/exports/share"
+      "/home/abyss/.local/share/flatpak/exports/share"
+      "$XDG_DATA_DIRS" # This keeps the existing paths too
+    ];
+  };
 
   environment.systemPackages = with pkgs; [
     # Essentials
