@@ -8,7 +8,15 @@
   # --- 1. BOOT & KERNEL (Ryzen Performance Fixes) ---
   # amd_pstate=active is the modern driver for Ryzen 5000 series
   boot.kernelParams = [ "amd_pstate=active" ];
-  boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.enable = false;
+  #added grub down here no need for systemd cuz i want my login to look pretty
+  boot.loader.grub = {
+    enable = true;
+    device = "nodev";
+    efiSupport = true;
+    useOSProber = true;
+};  
+  boot.loader.timeout = 5;
   boot.loader.efi.canTouchEfiVariables = true;
   
   # Microcode updates for CPU stability/security
