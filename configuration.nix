@@ -98,6 +98,7 @@
     git
     btop
     fastfetch
+    efibootmgr
     
     # Browsers & Security
     protonvpn-gui
